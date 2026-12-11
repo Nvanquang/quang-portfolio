@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nguyen Van Quang · Systems in Motion
 
-## Getting Started
+A one-page, statically exported engineering portfolio. The two case studies, toolkit, education record, and contact details are local content. Architecture Core is an exploded four-layer model with a matching SVG illustration.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 22 and npm. From the repository root, run:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the localhost URL printed by Next.js. Fonts and artwork are bundled in the repository, so builds work offline after dependency installation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and preview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm run typecheck
+```
 
-## Learn More
+The production files are in `out/`. Serve that directory at the root of a static HTTP server. For example, with Python 3 installed:
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+python -m http.server 4317 --bind 127.0.0.1 --directory out
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+With PHP installed, the equivalent local preview command is `php -S 127.0.0.1:4317 -t out`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Cloudflare Pages
 
-## Deploy on Vercel
+When the owner approves publication, configure a Cloudflare Pages static project with the repository root as the working directory, `npm run build` as the build command, and `out` as the output directory. Set Node.js to version 22. The export is self-contained and requires only static file hosting.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Set the build environment variable `SITE_URL` to the approved HTTPS origin for the public build. It enables the canonical URL, absolute Open Graph image URL, robots.txt, and sitemap.xml. An original 1200 × 630 sharing image is included in `public/portfolio-preview.png`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Content and artwork
+
+- `src/data/portfolio.ts` contains the portfolio copy and project contributions from the supplied wireframe.
+- `src/app/globals.css` defines the responsive layout, design tokens, component states, and reduced-motion styles.
+- `src/app/fonts/` contains Latin WOFF2 files for Space Grotesk, Manrope, and IBM Plex Mono, with their SIL Open Font Licenses.
+- `src/components/` contains the page sections, native disclosures, responsive navigation, and scoped GSAP/ScrollTrigger motion.
+- `src/scene/core.ts` builds the Three.js model on eligible desktop devices. It redraws during assembly and interaction, pauses offscreen, and releases its GPU resources on teardown.
+- `scripts/build-core-art.mjs` generates both the board textures and the static SVG from the same circuit patterns. Run `node scripts/build-core-art.mjs` after editing the artwork, then rebuild.
+
+The exported HTML includes the full portfolio and inline case studies. Mobile and reduced-motion sessions use the SVG model. Desktop retains the SVG on WebGL failure. The page uses the existing React, Next.js, Tailwind, Lucide, GSAP, and Three.js packages.
+
+## Browser checks
+
+With the built export served at `http://127.0.0.1:4317`, run:
+
+```sh
+npx playwright install chromium
+npm run test:browser
+```
+
+To use an installed Microsoft Edge instead, set `PLAYWRIGHT_CHANNEL=msedge`. Set `PORTFOLIO_URL` for a different local preview address. Set `SCREENSHOT_DIR` to capture desktop and mobile screenshots.
+
+The script checks seven viewport sizes, keyboard navigation, both disclosures, mobile menu dismissal and focus, static rendering, WebGL, reduced motion, overflow, and WCAG A/AA rules using axe. It reports local LCP, layout shift, observed interaction timings, and compressed mobile JavaScript size. Field Core Web Vitals require representative visitor data after launch.
+
+## Publication details
+
+The supplied CV is represented by the wireframe. Education retains its expected-2026 wording. Reconfirm this status and project publication permissions before launch. The implementation uses conceptual project diagrams, omits the proposed project URLs, and shows the approved contact details. Add CV download links when the owner supplies a PDF cleared for public distribution.
+
+## Validation results
+
+The local Edge run passed at 1440, 1280, 1024, 768, 640, 390, and 320 CSS pixels wide. Both case studies expanded by keyboard. The mobile menu closed on selection and Escape, and Escape restored focus. Desktop WebGL, disabled WebGL, reduced motion, and JavaScript-disabled checks passed. The desktop and mobile axe scans reported zero violations for the configured WCAG A/AA rules. ESLint, strict TypeScript, and the production export passed.
+
+The browser loaded 185,660 bytes of mobile JavaScript measured with gzip. The Three.js scene was absent from the mobile requests.
+
+Run `node scripts/measure.mjs` against the same preview for an isolated timing sample. Set `THROTTLE_MOBILE=1` to apply 4× CPU slowdown, 80 ms network latency, and 10 Mbps download throughput at 390px.
+
+| Isolated local sample | LCP | Layout shift | Longest sampled interaction |
+| --- | ---: | ---: | ---: |
+| Mobile, throttled, SVG | 1.832 s | 0.0001 | 88 ms |
+| Desktop, WebGL | 0.212 s | 0 | 40 ms |
+
+The combined functional and accessibility run observed interactions up to 224 ms on mobile and 536 ms on desktop. Browser automation, machine load, and software rendering affect these samples. Production p75 LCP, INP, and CLS remain unverified.
