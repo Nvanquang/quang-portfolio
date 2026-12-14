@@ -17,7 +17,10 @@ export function Header() {
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       setActive(atEnd ? "contact" : current?.id || "");
     }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    function schedule() {
+      if (window.innerWidth >= 768 && menu.current?.open) menu.current.open = false;
+      if (!frame) frame = requestAnimationFrame(update);
+    }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape" && menu.current?.open) {
         menu.current.open = false;

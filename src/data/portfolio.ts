@@ -3,7 +3,7 @@ export const profile = {
   role: "Fullstack Developer",
   email: "nguyen.v.quangtp@gmail.com",
   github: "https://github.com/Nvanquang",
-  intro: "Final-year IT student building production-oriented web applications with Java, Spring Boot, React, Next.js, and PostgreSQL.",
+  intro: "Fullstack Developer, experienced in building production-oriented web applications with Java, Spring Boot, React, Next.js, and PostgreSQL.",
   about: "I’m a final-year Information Technology student focused on fullstack development. I enjoy following a feature across the stack, from the interface someone uses to the infrastructure that keeps it running.",
   interests: "My work spans access control, payments, file storage, testing, and deployment. I care about making those systems practical to use and maintain.",
   school: "University of Transport Ho Chi Minh City",
@@ -19,6 +19,7 @@ export const profile = {
 export const projects = [
   {
     id: "lms", number: "01", name: "LMS Internal Platform",
+    link: { href: "https://learnenglishsoeasy.com/", label: "Visit learnenglishsoeasy.com" },
     period: "May – July 2026", role: "Private client project",
     summary: "A learning platform that brings class permissions, assignment submissions, and weekly performance tracking into one workflow.",
     tech: ["Java 17", "Spring Boot", "Next.js", "PostgreSQL"],
@@ -31,6 +32,7 @@ export const projects = [
   },
   {
     id: "gym", number: "02", name: "Gym Management Platform",
+    link: { href: "https://github.com/nguyentrungcongduong/LT_Mobile", label: "View code on GitHub" },
     period: "March – April 2026", role: "Fullstack Developer · Team of 4",
     summary: "A web and Android platform connecting gym bookings, schedules, and VNPay payments.",
     tech: ["Spring Boot", "PostgreSQL", "Redis", "React", "Kotlin"],

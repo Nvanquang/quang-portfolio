@@ -1,7 +1,23 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, MapPin, GraduationCap, Layers3, Code2, Database, Network, Wrench } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, MapPin, GraduationCap, Layers3, Code2, Database, Network, Wrench, Pause, Play } from "lucide-react";
 import { profile, strip, toolkit } from "@/data/portfolio";
 import { Core } from "./Core";
 import { Marker, Action } from "./UI";
+
+function TechStrip() {
+  const items = strip.map(tech => <li key={tech}><Asterisk size={13} aria-hidden/>{tech}</li>);
+  return <div className="tech-strip">
+    <input id="pause-tech" className="ticker-switch sr-only" type="checkbox" aria-label="Pause technology ticker"/>
+    <div className="ticker-window">
+      <div className="ticker-track">
+        <ul aria-label="Technologies">{items}</ul>
+        <ul aria-hidden="true">{items}</ul>
+      </div>
+    </div>
+    <label htmlFor="pause-tech" className="ticker-control">
+      <Pause size={15} className="pause-icon" aria-hidden/><Play size={15} className="play-icon" aria-hidden/>
+    </label>
+  </div>;
+}
 
 export function Hero() {
   return <><section id="home" className="hero wrap" tabIndex={-1}>
@@ -9,12 +25,12 @@ export function Hero() {
       <Marker number="01">Introduction</Marker>
       <p className="profession mono hero-intro">{profile.role}</p>
       <h1>NGUYEN VAN<br/>QUANG<span>.</span></h1>
-      <p className="tagline hero-intro">Building interfaces.<br/>Engineering systems.</p>
+      <p className="tagline"><span className="line-mask"><span>Building interfaces.</span></span>{" "}<span className="line-mask"><span>Engineering systems.</span></span></p>
       <p className="intro">{profile.intro}</p>
       <div className="actions"><Action href="#work" primary>View selected work</Action><Action href={profile.github}>GitHub</Action></div>
     </div><Core/></div>
     <div className="hero-foot mono"><a href="#work"><ArrowDown size={14} aria-hidden/>Scroll to explore</a><span><MapPin size={13} aria-hidden/>Based in Vietnam<i>/</i>Software engineering</span></div>
-  </section><div className="tech-strip"><ul className="wrap">{strip.map(t=><li key={t}><Asterisk size={13} aria-hidden/>{t}</li>)}</ul></div></>;
+  </section><TechStrip/></>;
 }
 const skillIcons = [Layers3,Code2,Database,Network,Wrench];
 export function Stack() {

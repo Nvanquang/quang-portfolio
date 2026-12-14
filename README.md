@@ -61,19 +61,21 @@ The script checks seven viewport sizes, keyboard navigation, both disclosures, m
 
 ## Publication details
 
-The supplied CV is represented by the wireframe. Education retains its expected-2026 wording. Reconfirm this status and project publication permissions before launch. The implementation uses conceptual project diagrams, omits the proposed project URLs, and shows the approved contact details. Add CV download links when the owner supplies a PDF cleared for public distribution.
+The supplied CV is represented by the wireframe. Education retains its expected-2026 wording. Reconfirm this status and project publication permissions before launch. The implementation uses conceptual project diagrams, links to the approved LMS website, and shows the approved contact details. Add CV download links when the owner supplies a PDF cleared for public distribution.
 
 ## Validation results
 
 The local Edge run passed at 1440, 1280, 1024, 768, 640, 390, and 320 CSS pixels wide. Both case studies expanded by keyboard. The mobile menu closed on selection and Escape, and Escape restored focus. Desktop WebGL, disabled WebGL, reduced motion, and JavaScript-disabled checks passed. The desktop and mobile axe scans reported zero violations for the configured WCAG A/AA rules. ESLint, strict TypeScript, and the production export passed.
 
-The browser loaded 185,660 bytes of mobile JavaScript measured with gzip. The Three.js scene was absent from the mobile requests.
+The motion pass added masked tagline lines, a visible signal through each project diagram, and pointer inspection of the four circuit boards. The board shader uses the existing artwork and draw calls. The renderer caches pointer bounds, adapts pixel density after sustained slow frames, and releases the scene when reduced motion is enabled.
+
+Mobile JavaScript grew from 185,660 to 186,130 gzip bytes. Mobile used the SVG model. The pass used the installed dependencies.
 
 Run `node scripts/measure.mjs` against the same preview for an isolated timing sample. Set `THROTTLE_MOBILE=1` to apply 4× CPU slowdown, 80 ms network latency, and 10 Mbps download throughput at 390px.
 
-| Isolated local sample | LCP | Layout shift | Longest sampled interaction |
+| Isolated local sample | LCP before → after | Layout shift before → after | Longest sampled interaction before → after |
 | --- | ---: | ---: | ---: |
-| Mobile, throttled, SVG | 1.832 s | 0.0001 | 88 ms |
-| Desktop, WebGL | 0.212 s | 0 | 40 ms |
+| Mobile, throttled, SVG | 0.976 → 1.104 s | 0.0001 → 0.0001 | 88 → 88 ms |
+| Desktop, WebGL | 0.208 → 0.228 s | 0 → 0 | 64 → 56 ms |
 
-The combined functional and accessibility run observed interactions up to 224 ms on mobile and 536 ms on desktop. Browser automation, machine load, and software rendering affect these samples. Production p75 LCP, INP, and CLS remain unverified.
+The combined functional and accessibility run observed interactions up to 160 ms on mobile and 728 ms on desktop. That run also exercises repeated GPU teardown and reinitialization in software-rendered Edge. A separate lifecycle check observed zero WebGL draws while idle and offscreen, and a stable window scroll-listener count after four reduced-motion cycles. These single-machine samples cannot establish production p75 LCP, INP, or CLS.

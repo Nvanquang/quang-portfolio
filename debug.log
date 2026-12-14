@@ -1,0 +1,14 @@
+[1214/144926.611:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/144931.641:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/144941.667:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145455.227:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145500.259:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145510.268:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145609.390:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145613.792:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x648400ca9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1214/145614.106:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x648400ca9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1214/145614.185:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x648400ca9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1214/145614.263:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x648400ca9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[1214/145614.499:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145624.576:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.
+[1214/145644.611:WARNING:net\dns\dns_config_service_win.cc:607] Failed to read DnsConfig.

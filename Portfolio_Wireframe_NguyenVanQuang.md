@@ -38,7 +38,7 @@ MVP: toàn bộ nội dung cần thiết nằm trên trang chủ; nút case stud
 
 ## 03 — Wireframe tổng thể desktop (1440 px)
 
-Các đường khung là ranh giới layout, không phải border thực tế của mọi thành phần. [M] mint, [O] burnt orange, [N] neutral. Kích thước chi tiết tại mục 05–06.
+Các đường khung là ranh giới layout, không phải border thực tế của mọi thành phần. [M] mint, [O] burnt orange, [N] neutral. Kích thước chi tiết tại mục 06–07.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────────┐
@@ -123,7 +123,122 @@ Layout xấp xỉ 7/5 cột rồi đảo 5/7. Visual 16:10; phần text align ce
 
 **Gym visual (conceptual):** Web Admin/Android → Booking API → scheduling + payment/refund; đường nhánh payment màu orange, không mô tả cơ chế thanh toán ngoài thông tin CV.
 
-## 04 — Wireframe mobile (390 × 844)
+## 04 — Wireframe iPad / tablet (768–1279 px)
+
+Thiết kế cho cả hai hướng cầm iPad phổ biến:
+- **iPad Portrait (768–1023 px; chuẩn 768 × 1024, iPad Air 820 × 1180, iPad Pro 11" 834 × 1194):** 8 columns, gap 20px, side inset 32px (vùng nội dung 704–959px).
+- **iPad Landscape & iPad Pro 12.9" Portrait (1024–1279 px; chuẩn 1024 × 768, 1180 × 820, 1024 × 1366):** 12 columns, gap 24px, side inset 40px.
+
+### iPad Portrait (768 × 1024)
+
+```text
+┌──────────────────────────────────────────────────────────────────────┐
+│ NQ. | PORTFOLIO / 2026              Work   Stack   About  [Contact ↗]│ 72
+├──────────────────────────────────────────────────────────────────────┤
+│ 01 / INTRODUCTION                                                    │
+│ — FULLSTACK DEVELOPER                                                │
+│ NGUYEN VAN                                                           │
+│ QUANG. [M]                                                           │
+│ Building interfaces. Engineering systems.                            │
+│ Short introduction (max 56ch)...                                     │
+│ [View selected work ↘] [GitHub ↗]                                    │
+│                                                                      │
+│ ┌── FIG. 01 / SYSTEM MODEL ────────────────────────────────────────┐ │
+│ │                   ╱────────────╲   L01 Interface                 │ │
+│ │                  ╱──────────────╲  L02 API                       │ │
+│ │                 ╱────────────────╲ L03 Data                      │ │
+│ │                ╱──────────────────╲L04 Infrastructure [O]        │ │
+│ │   Architecture Core (centered 460px stage)        EXPLODED VIEW  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│ ↓ SCROLL TO EXPLORE           BASED IN VIETNAM / SOFTWARE ENGINEERING│
+├──────────────────────────────────────────────────────────────────────┤
+│ * JAVA  * SPRING BOOT  * REACT  * NEXT.JS  * POSTGRESQL  * ...  [||] │
+├──────────────────────────────────────────────────────────────────────┤
+│ 02 / SELECTED WORK                                                   │
+│ Selected work. [M]                                                   │
+│ ┌──────────────────────────────────────────────────────────────────┐ │
+│ │ FIG. 01                                  APPLICATION ARCHITECTURE │ │
+│ │  [Class roles] ──▶ [Spring Boot] ──▶ PostgreSQL / R2 / FCM       │ │
+│ │  Class access & submissions                          CONCEPTUAL  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│ 01 / MAY – JULY 2026                 [Java 17] [Spring Boot]         │
+│ LMS INTERNAL PLATFORM                [Next.js] [PostgreSQL]          │
+│ Private client project               [Visit learnenglishsoeasy.com ↗]│
+│ Summary paragraph...                                                 │
+│ ▸ Read case study ⌄ (full width when expanded)                       │
+│                                                                      │
+│ ┌──────────────────────────────────────────────────────────────────┐ │
+│ │ FIG. 02                                        TRANSACTION FLOW  │ │
+│ │  [Web / app] ──▶ [Booking API] ──▶ Schedule / VNPay / Refunds [O]│ │
+│ │  Booking & transaction flow                          CONCEPTUAL  │ │
+│ └──────────────────────────────────────────────────────────────────┘ │
+│ 02 / MARCH – APRIL 2026              [Spring Boot] [PostgreSQL]      │
+│ GYM MANAGEMENT PLATFORM              [Redis] [React] [Kotlin]        │
+│ Fullstack Developer · Team of 4      [View code on GitHub ↗]         │
+│ Summary paragraph...                                                 │
+│ ▸ Read case study ⌄ (full width when expanded)                       │
+├──────────────────────────────────────────────────────────────────────┤
+│ 03 / TOOLKIT                                                         │
+│ Built across         ── Backend (Java / Spring Boot / Security...)   │
+│ the stack. [M]       ── Frontend (React / Next.js / TypeScript)      │
+│                      ── Database (PostgreSQL / MySQL / Redis)        │
+│                      ── Infrastructure & DevOps (Docker / CI/CD...)  │
+│                      ── Engineering tools (Git / Postman / VS Code)  │
+├──────────────────────────────────────────────────────────────────────┤
+│ 04 / ABOUT                           │ EDUCATION                     │
+│ A developer who builds               │ University of Transport HCMC  │
+│ beyond the interface. [M]            │ Information Technology        │
+│ Summary + Engineering interests...   │ 2022 – 2026 (expected)        │
+│                                      │ 3.54 [M] / 4.0 GPA            │
+│                                      │ Academic Excellence...        │
+├──────────────────────────────────────────────────────────────────────┤
+│ 05 / CONTACT                                                         │
+│ Let's build something                                                │
+│ that works. [M]                                                      │
+│ nguyen.v.quangtp@gmail.com ↗         [GitHub ↗]                      │
+├──────────────────────────────────────────────────────────────────────┤
+│ © 2026 Nguyen Van Quang     Fullstack Developer         Back to top ↑│
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+### iPad Landscape & iPad Pro 12.9" Portrait (1024–1279 px)
+
+```text
+┌────────────────────────────────────────────────────────────────────────────────┐
+│ NQ. | PORTFOLIO / 2026                    Work    Stack    About   [Contact ↗] │ 72
+├────────────────────────────────────────────────────────────────────────────────┤
+│ 01 / INTRO                                ┌── FIG. 01 / SYSTEM MODEL ────────┐ │
+│ — FULLSTACK DEVELOPER                     │        ╱────────╲  L01 Interface │ │
+│ NGUYEN VAN                                │       ╱──────────╲ L02 API       │ │
+│ QUANG. [M]                                │      ╱────────────╲L03 Data      │ │
+│ Building interfaces.                      │     ╱──────────────╲L04 Infra [O]│ │
+│ Engineering systems.                      │  Architecture Core EXPLODED VIEW │ │
+│ [View selected work ↘] [GitHub ↗]         └──────────────────────────────────┘ │
+│ ↓ SCROLL TO EXPLORE                     BASED IN VIETNAM / SOFTWARE ENGINEERING│
+├────────────────────────────────────────────────────────────────────────────────┤
+│ 02 / SELECTED WORK                                                             │
+│ [ Diagram 01 (7 cols, wide-flow) ]        [ Info 01: LMS Platform (5 cols) ]   │
+│ [ Info 02: Gym Platform (5 cols) ]        [ Diagram 02 (7 cols, wide-flow) ]   │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ 03 / TOOLKIT (5 cols title / 7 cols list) │ 04 / ABOUT (6 cols / 5 cols edu)   │
+├────────────────────────────────────────────────────────────────────────────────┤
+│ 05 / CONTACT: Heading left · Email + GitHub right · Footer 3 columns           │
+└────────────────────────────────────────────────────────────────────────────────┘
+```
+
+Quy tắc responsive riêng cho iPad:
+- **Header:** Từ `≥ 768px` hiển thị inline nav đầy đủ (`Work`, `Stack`, `About`, `Contact`), touch target tối thiểu `44px`. Tự động đóng mobile menu nếu xoay/mở rộng cửa sổ iPad Split View từ `< 768px` lên `≥ 768px`.
+- **Hero:**
+  - Portrait `768–1023px`: xếp dọc Copy → Architecture Core; panel Architecture Core kéo full 8 cột để khớp lề lưới trái/phải, stage `520:420` căn giữa với `max-width: 460px` nhằm giữ toàn bộ Hero + Core + `SCROLL TO EXPLORE` gọn trong khung nhìn đầu tiên `768 × 1024`.
+  - Landscape `1024–1279px` & iPad Pro 12.9" portrait `1024 × 1366`: giữ 2 cột `1.08fr / 1fr`; giới hạn `min-height` của Hero ở ngưỡng `clamp(680px, calc(100svh - 72px), 900px)` (và `820px` khi portrait `1024px`) để không tạo khoảng trống dọc quá lớn trên màn hình `1024 × 1366`.
+  - Nhãn tầng `L01–L04` trong `.core-stage` dùng container query unit (`cqw`) và lề phải an toàn để `"Infrastructure"` không chạm viền khung ở bề rộng `442px` (`1024 × 768`).
+- **Selected Work:**
+  - Portrait `768–1023px`: bỏ chia đôi 50/50 chật hẹp (vốn ép sơ đồ xuống compact view 340px); chuyển sang **Diagram full 8 cột** (hiện đầy đủ sơ đồ ngang `.wide-flow` ở `704–756px`) phía trên **Info 2 cột** (cột trái: mốc thời gian, tiêu đề, vai trò, tóm tắt; cột phải: tech chips + CTA), phần `Read case study` mở rộng full width bên dưới.
+  - Landscape `1024–1279px`: giữ 2 cột `7/5` đảo chiều `5/7` với `wide-flow`.
+- **Touch & Safe Area:** Các hiệu ứng `:hover` chỉ kích hoạt trên `@media (hover: hover) and (pointer: fine)` để tránh kẹt trạng thái hover sau thao tác chạm trên iPadOS; container tôn trọng `env(safe-area-inset-left/right)` khi ở chế độ landscape toàn màn hình. Với thiết bị cảm ứng thuần không có chuột/trackpad (`pointer: coarse`), Hero dùng poster SVG nhẹ thay cho WebGL để đảm bảo tốc độ và pin.
+- **iPad Mini (`744 × 1133`) & Split View (`520–767px`):** Dùng drawer menu (`< 768px`) để thanh điều hướng không bị chật, nhưng không kéo giãn nút chính thành thanh dài như điện thoại nhỏ (`< 520px`) và vẫn giữ Architecture Core cân đối theo lề container.
+
+## 05 — Wireframe mobile (390 × 844)
 
 Container x=20…370, 4 columns, gap 12px. Nội dung theo thứ tự đọc, không cuộn ngang.
 
@@ -185,7 +300,7 @@ Container x=20…370, 4 columns, gap 12px. Nội dung theo thứ tự đọc, kh
 
 Mobile menu: panel dưới navbar, link Work/Stack/About/Contact theo chiều dọc; mở/đóng bằng button 44×44, Escape đóng và focus quay về button; không ẩn nội dung trang nếu JS lỗi. Không ép hero đúng một màn hình nhỏ. Mọi diagram thu gọn label, vẫn có text alternatives.
 
-## 05 — Design system / color tokens
+## 06 — Design system / color tokens
 
 | Token | HEX | Vai trò |
 |---|---|---|
@@ -217,7 +332,7 @@ Visual effects:
 - Grain nhẹ tùy chọn opacity ≤0.035, CSS/SVG procedural, không tải texture dung lượng lớn.
 - Icon: outline 1.5–2px, 16/20/24px; arrow ↗ cho link ngoài, ↓ cho download, ↘ cho anchor. Icon không thay thế accessible label.
 
-## 06 — Typography, grid, spacing
+## 07 — Typography, grid, spacing
 
 Google Fonts đề xuất (self-host bằng next/font hoặc WOFF2):
 - **Space Grotesk** — display, headings, wordmark; 500/600/700. Latin display.
@@ -248,22 +363,23 @@ Typographic rules: only one H1, section heading H2, project H3. H1 desktop CSS c
 | spacing scale (px) | 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 120, 144 |
 | container max width | 1280px |
 | ≥ 1280 viewport | 12 cols, 24px gap, centered 1280px max + min 48px inset; 1440 => 80px |
-| 1024–1279 | 12 cols, 24px gap, 40px side |
-| 768–1023 | 8 cols, 20px gap, 32px side |
-| < 768 | 4 cols, 12px gap, 20px side (16px at ≤360) |
-| vertical section padding | 112px desktop / 80px tablet / 64px mobile |
-| navbar height | 72px desktop / 64px mobile |
-| project visual | 16:10 desktop, 4:3 mobile; min 240px height |
-| section header → content | 48px desktop / 32px mobile |
+| 1024–1279 (iPad landscape / Pro 12.9" portrait) | 12 cols, 24px gap, 40px side |
+| 768–1023 (iPad portrait) | 8 cols, 20px gap, 32px side |
+| 520–767 (iPad Mini / Split View) | 4 cols, 12px gap, 20px side; inline wrap CTA, mobile nav drawer |
+| < 520 (Mobile) | 4 cols, 12px gap, 20px side (16px at ≤360) |
+| vertical section padding | 112px desktop / 96px iPad landscape / 80px iPad portrait / 64px mobile |
+| navbar height | 72px desktop & iPad / 64px mobile |
+| project visual | 16:10 desktop & iPad, 4:3 mobile; min 240px height |
+| section header → content | 48px desktop / 36px iPad / 32px mobile |
 | card padding | 28px desktop / 20px mobile |
 | CTA height | 48px desktop / 48px mobile; min tap area 44px |
 | CTA inline padding | 20px; gap 10px icon/text |
 | tags | 6×10px; wrap; gap 8px |
 | paragraph gap | 16px |
 
-At tablet <1024, hero stacks text then art, remaining 2 columns may stack if text width <320px. At ≥1024 work rows use 7/5 spans; mobile uses 1 column. CSS grid minmax(0,1fr), all long links wrap.
+At tablet <1024, hero stacks text then art (full-width panel, centered 460px stage), and work rows switch to full-width wide-flow diagram over a 2-column info layout. At ≥1024 work rows use 7/5 spans; mobile (<768) uses 1 column. CSS grid minmax(0,1fr), all long links wrap.
 
-## 07 — Components and states
+## 08 — Components and states
 
 | Component | Default | Hover / focus / active |
 |---|---|---|
@@ -281,7 +397,7 @@ At tablet <1024, hero stacks text then art, remaining 2 columns may stack if tex
 
 No modal or contact form needed for MVP. Contact uses mailto, external links and static PDF only. No artificial skill-level percentages, availability status, years of experience, client count or metrics without verified data.
 
-## 08 — Copy and CV content (English)
+## 09 — Copy and CV content (English)
 
 ### Hero
 - Eyebrow: FULLSTACK DEVELOPER
@@ -334,7 +450,7 @@ I am a final-year Information Technology student focused on fullstack developmen
 - Không hiển thị số điện thoại trên web mặc định; cho phép chủ portfolio quyết định sau. Kiểm tra bản PDF public vì CV gốc chứa số điện thoại và có thể có thông tin riêng tư. Không tự động công bố file nguồn.
 - Footer: © 2026 Nguyen Van Quang · Fullstack Developer.
 
-## 09 — Motion storyboard / GSAP + Three.js
+## 10 — Motion storyboard / GSAP + Three.js
 
 Thông số bên dưới là target design, không phải kết quả benchmark. Dùng CSS cho micro-interactions, GSAP cho timeline có nhiều bước, Three.js chỉ cho 3D hero. Native scrolling; không scroll hijack, custom cursor hay loading screen cưỡng bức.
 
@@ -371,7 +487,7 @@ Thông số bên dưới là target design, không phải kết quả benchmark.
 - Disable all nonessential animations if prefers-reduced-motion: reduce. If any later animation loops longer than 5s, provide pause/stop control; this design avoids looping by default.
 - ScrollTrigger start/end chosen after actual layout, refresh after fonts/assets loaded; do not pin mobile content. Keep skip link and browser history functioning.
 
-## 10 — Technical implementation proposal (after design approval)
+## 11 — Technical implementation proposal (after design approval)
 
 | Technology | Role |
 |---|---|
@@ -417,9 +533,9 @@ public/
 
 SEO: title "Nguyen Van Quang | Fullstack Developer", description reflecting real experience; canonical URL after user selects domain; Open Graph image original 1200×630; sitemap and robots for final deployment; Person structured data only with approved public fields. Project metadata no client secrets.
 
-## 11 — Acceptance criteria
+## 12 — Acceptance criteria
 
-- [ ] Desktop 1440×900, tablet 768×1024, mobile 390×844 and narrow 320px: no overlap, clipped text or horizontal overflow.
+- [ ] Desktop 1440×900, iPad landscape 1024×768 & 1180×820, iPad Pro 1024×1366, iPad portrait 768×1024 & 820×1180, iPad Mini 744×1133, mobile 390×844 and narrow 320px: no overlap, clipped text or horizontal overflow.
 - [ ] At 200% zoom, content usable and nav accessible; touch targets min 44px; keyboard focus visible; skip-to-content link.
 - [ ] Heading hierarchy correct; all controls and diagram descriptions accessible; no essential info solely in color/3D.
 - [ ] Static export builds successfully and out/ works under a static web server without API routes, server runtime, database or serverless functions.
@@ -431,7 +547,7 @@ SEO: title "Nguyen Van Quang | Fullstack Developer", description reflecting real
 - [ ] No stock template appearance, no fake project images, no copied course layout, no fabricated metrics.
 - [ ] Verify font licensing and asset permissions, and run visual/keyboard tests before publishing.
 
-## 12 — Reference material / skills
+## 13 — Reference material / skills
 
 Tham khảo các nguồn công khai; chưa cài đặt/chạy third-party skill và chưa truy cập bài học tính phí. Các layout, motion values và design tokens phía trên là thiết kế đề xuất riêng cho portfolio.
 
@@ -447,7 +563,7 @@ Tham khảo các nguồn công khai; chưa cài đặt/chạy third-party skill 
 | [Google Fonts](https://fonts.google.com/) | Proposed font families |
 | [Chrome Lighthouse](https://developer.chrome.com/docs/lighthouse/) | Runtime validation |
 
-## 13 — Decisions for approval before implementation
+## 14 — Decisions for approval before implementation
 
 1. Approve concept **SYSTEMS IN MOTION**, dark graphite, mint + burnt orange; 3D layered architecture as key visual.
 2. Approve English-first UI and one-page structure (case studies inline in MVP).
